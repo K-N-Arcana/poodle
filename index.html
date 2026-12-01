@@ -195,6 +195,90 @@
       }
       .trouble-chip:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-strong); }
       .trouble-chip::after { content: "›"; margin-left: 6px; color: var(--accent); font-weight: 700; }
+      .trouble-chip--urgent {
+        border: 1.5px solid var(--pink-strong);
+        background: var(--pink-soft);
+        color: var(--pink-strong);
+        font-weight: 700;
+      }
+      .trouble-chip--urgent::before {
+        content: "";
+        flex-shrink: 0;
+        width: 8px; height: 8px;
+        border-radius: 999px;
+        background: var(--pink-strong);
+        margin-right: 8px;
+      }
+      .trouble-chip--urgent::after { color: var(--pink-strong); }
+      .trouble-chip--urgent:hover {
+        border-color: var(--pink-strong);
+        background: var(--pink-soft);
+        color: var(--pink-strong);
+      }
+
+      /* ---------- Emergency banner ---------- */
+      .emergency-banner {
+        background: #9b1c2a;
+        border: 1px solid #7c1420;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        color: #fff;
+        padding: 18px 20px 20px;
+        margin: 20px 0 0;
+        text-align: left;
+      }
+      @media (prefers-color-scheme: dark) {
+        .emergency-banner { background: #8f1a26; border-color: #6f121d; }
+      }
+      .emergency-head {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        margin: 0 0 10px;
+      }
+      .emergency-badge {
+        flex-shrink: 0;
+        background: #fff; color: #9b1c2a;
+        font-family: "Zen Maru Gothic", sans-serif; font-weight: 900;
+        font-size: 0.82rem; letter-spacing: 0.06em; line-height: 1.5;
+        padding: 4px 12px; border-radius: 999px;
+      }
+      .emergency-title {
+        font-family: "Zen Maru Gothic", sans-serif;
+        font-weight: 900;
+        font-size: 1.25rem;
+        line-height: 1.4;
+        margin: 0;
+        color: #fff;
+      }
+      .emergency-symptoms {
+        display: flex; flex-wrap: wrap; gap: 6px;
+        list-style: none; padding: 0; margin: 0 0 10px;
+      }
+      .emergency-symptoms li {
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 0.88rem; font-weight: 700; line-height: 1.5;
+      }
+      .emergency-note { font-size: 0.9rem; line-height: 1.75; margin: 0 0 14px; color: #fff; }
+      .emergency-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 48px; padding: 10px 22px; border-radius: 999px;
+        background: #fff; color: #8c1622;
+        font-size: 0.95rem; font-weight: 700; text-decoration: none; line-height: 1.4;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .emergency-btn::after { content: "›"; margin-left: 6px; font-weight: 900; }
+      .emergency-btn:hover { background: #ffe9eb; }
+      .emergency-btn:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+      @media (max-width: 480px) {
+        .emergency-banner { padding: 16px 16px 18px; }
+        .emergency-title { font-size: 1.15rem; }
+        .emergency-btn { width: 100%; }
+      }
       @media (max-width: 480px) {
         .trouble { padding: 16px 16px 6px; }
         .trouble-chip { font-size: 0.9rem; padding: 8px 14px; }
@@ -960,6 +1044,25 @@
         </figure>
       </header>
 
+      <!-- ===== Emergency banner ===== -->
+      <div class="emergency-banner" role="region" aria-label="緊急の症状">
+        <div class="emergency-head">
+          <span class="emergency-badge">緊急</span>
+          <h2 class="emergency-title">緊急の症状は、迷わず病院へ</h2>
+        </div>
+        <ul class="emergency-symptoms">
+          <li>呼吸が苦しい</li>
+          <li>ぐったりしている</li>
+          <li>けいれん</li>
+          <li>お腹が張って吐けない</li>
+          <li>おしっこが出ない</li>
+          <li>誤飲・誤食した</li>
+          <li>熱中症の疑い</li>
+        </ul>
+        <p class="emergency-note">夜間・休日でも、迷わず動物病院へ連絡してください。まずは電話で症状を伝えてから向かうとスムーズです。</p>
+        <a class="emergency-btn" href="#" data-goto="health" data-anchor="health-hospital">今すぐ受診の目安を見る</a>
+      </div>
+
       <!-- ===== Trouble index ===== -->
       <div class="trouble" aria-label="困りごとから探す">
         <h2 class="trouble-title">困りごとから探す</h2>
@@ -969,7 +1072,7 @@
           <h3 class="trouble-group-title">体調・症状</h3>
           <div class="trouble-chips">
             <a class="trouble-chip" href="#" data-goto="health" data-anchor="health-hospital">食欲がない・吐く・下痢</a>
-            <a class="trouble-chip" href="#" data-goto="health" data-anchor="health-hospital">誤飲・誤食した</a>
+            <a class="trouble-chip trouble-chip--urgent" href="#" data-goto="health" data-anchor="health-hospital">誤飲・誤食した</a>
             <a class="trouble-chip" href="#" data-goto="health" data-anchor="health-hospital">咳をする</a>
             <a class="trouble-chip" href="#" data-goto="health" data-anchor="health-hospital">歩き方がおかしい</a>
             <a class="trouble-chip" href="#" data-goto="health" data-anchor="health-hospital">目や耳の様子がおかしい</a>
