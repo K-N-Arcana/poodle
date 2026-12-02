@@ -1,0 +1,296 @@
+(function () {
+
+        var lightbox = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lightbox-img');
+        var lbCap = document.getElementById('lightbox-caption');
+
+        function openLightbox(src, alt, caption) {
+          if (!lightbox || !lbImg || !lbCap) return;
+          lbImg.src = src;
+          lbImg.alt = alt || '';
+          lbCap.textContent = caption || '';
+          lightbox.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+          if (!lightbox) return;
+          lightbox.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+        var lbClose = document.getElementById('lightbox-close');
+        if (lbClose) lbClose.addEventListener('click', closeLightbox);
+        if (lightbox) lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Thumbnail switching inside each dog card
+        var buttons = document.querySelectorAll('.thumbs button');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = btn.getAttribute('data-target');
+            var main = document.getElementById('photo-' + target);
+            var cap = document.getElementById('caption-' + target);
+            if (main) {
+              main.src = btn.getAttribute('data-src');
+              main.alt = btn.getAttribute('data-alt') || '';
+            }
+            if (cap) cap.textContent = btn.getAttribute('data-caption') || '';
+            var siblings = btn.parentElement.querySelectorAll('button');
+            siblings.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+          });
+        });
+
+        // Breed catalogue filter (in-memory only)
+        var filterBtns = document.querySelectorAll('.breed-nav button[data-filter]');
+        var breedCards = document.querySelectorAll('.breed-card[data-size]');
+        var breedGroups = document.querySelectorAll('.breed-group[data-group]');
+        filterBtns.forEach(function (fb) {
+          fb.addEventListener('click', function () {
+            var f = fb.getAttribute('data-filter');
+            filterBtns.forEach(function (b) { b.classList.toggle('active', b === fb); });
+            breedCards.forEach(function (card) {
+              card.hidden = !(f === 'all' || card.getAttribute('data-size') === f);
+            });
+            breedGroups.forEach(function (g) {
+              g.style.display = (f === 'all' || g.getAttribute('data-group') === f) ? '' : 'none';
+            });
+          });
+        });
+        // ----- Accordions for long tabs (care / life / health) -----
+        // Content stays in the DOM; only display is toggled.
+        var accordionCounter = 0;
+        function setPanelState(header, panel, open) {
+          panel.hidden = !open;
+          header.setAttribute('aria-expanded', open ? 'true' : 'false');
+          var ind = header.querySelector('.accordion-indicator');
+          if (ind) ind.textContent = open ? '△' : '▽';
+        }
+        function setupAccordionHeader(header, panel, initiallyOpen) {
+          accordionCounter += 1;
+          if (!panel.id) panel.id = 'accordion-panel-' + accordionCounter;
+          header.classList.add('accordion-header');
+          header.setAttribute('role', 'button');
+          header.setAttribute('tabindex', '0');
+          header.setAttribute('aria-controls', panel.id);
+          var ind = document.createElement('span');
+          ind.className = 'accordion-indicator';
+          ind.setAttribute('aria-hidden', 'true');
+          ind.textContent = initiallyOpen ? '△' : '▽';
+          header.appendChild(ind);
+          header._accordionPanel = panel;
+          panel._accordionHeader = header;
+          setPanelState(header, panel, !!initiallyOpen);
+          function toggle() {
+            setPanelState(header, panel, panel.hidden);
+          }
+          header.addEventListener('click', toggle);
+          header.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggle();
+            }
+          });
+        }
+        function ensureOpenForTarget(target) {
+          if (!target) return;
+          // FAQ: open the containing (or targeted) question
+          if (target.tagName === 'DETAILS') { target.open = true; }
+          else if (target.closest) {
+            var det = target.closest('details.faq');
+            if (det) det.open = true;
+          }
+          if (target.id === 'faq-general') {
+            var firstFaq = document.querySelector('#faq details.faq');
+            if (firstFaq) firstFaq.open = true;
+          }
+          // Target is an accordion header itself (e.g. #care-general, #life-welcome, #life-age)
+          if (target.classList && target.classList.contains('accordion-header') && target._accordionPanel) {
+            setPanelState(target, target._accordionPanel, true);
+            return;
+          }
+          // Target contains a panel (e.g. health cards #health-gene, #health-hospital)
+          if (target.querySelector) {
+            var innerPanels = target.querySelectorAll('.accordion-panel');
+            for (var i = 0; i < innerPanels.length; i++) {
+              if (innerPanels[i]._accordionHeader) {
+                setPanelState(innerPanels[i]._accordionHeader, innerPanels[i], true);
+              }
+            }
+            if (innerPanels.length) return;
+          }
+          // Target sits inside a panel (e.g. #care-cuts, #life-step4, #life-step5)
+          if (target.closest) {
+            var panel = target.closest('.accordion-panel');
+            if (panel && panel._accordionHeader) {
+              setPanelState(panel._accordionHeader, panel, true);
+            }
+          }
+        }
+
+        // Care & Life: group by .care-section-title headings
+        ['care', 'life'].forEach(function (sectionId) {
+          var sec = document.getElementById(sectionId);
+          if (!sec) return;
+          var headers = Array.prototype.slice.call(sec.querySelectorAll(':scope > .care-section-title'));
+          headers.forEach(function (header, idx) {
+            var panel = document.createElement('div');
+            panel.className = 'accordion-panel';
+            var next = header.nextElementSibling;
+            while (next && !(next.classList && next.classList.contains('care-section-title'))) {
+              var cur = next;
+              next = next.nextElementSibling;
+              panel.appendChild(cur);
+            }
+            sec.insertBefore(panel, next);
+            setupAccordionHeader(header, panel, idx === 0);
+          });
+        });
+
+        // Health: group by cards / gene-mech blocks, heading is the inner h3
+        (function () {
+          var healthSec = document.getElementById('health');
+          if (!healthSec) return;
+          var items = Array.prototype.slice.call(
+            healthSec.querySelectorAll(':scope > .gene-mech, :scope > .card')
+          ).filter(function (it) { return it.id && it.id.indexOf('health-') === 0; });
+          items.forEach(function (item, idx) {
+            var h3 = item.querySelector(':scope > h3');
+            if (!h3) return;
+            var panel = document.createElement('div');
+            panel.className = 'accordion-panel';
+            var child = h3.nextElementSibling;
+            while (child) {
+              var curChild = child;
+              child = child.nextElementSibling;
+              panel.appendChild(curChild);
+            }
+            item.appendChild(panel);
+            setupAccordionHeader(h3, panel, idx === 0);
+          });
+  
+        // Cross-page anchors: when arriving with a #hash (or on hashchange),
+        // open the accordion / details containing the target, then scroll to it.
+        function scrollToHashTarget() {
+          var id = window.location.hash ? window.location.hash.slice(1) : '';
+          if (!id) return;
+          var target = document.getElementById(id);
+          if (!target) return;
+          ensureOpenForTarget(target);
+          setTimeout(function () {
+            target.scrollIntoView({ block: 'start' });
+          }, 60);
+        }
+        if (window.location.hash) {
+          scrollToHashTarget();
+          // Late-loading images can shift the layout; correct once more.
+          window.addEventListener('load', function () {
+            setTimeout(scrollToHashTarget, 150);
+          });
+        }
+        window.addEventListener('hashchange', scrollToHashTarget);
+      })();
+
+        // FAQ: first question open, the rest closed (details elements are native accordions)
+        (function () {
+          var faqs = document.querySelectorAll('#faq details.faq');
+          faqs.forEach(function (d, i) { d.open = (i === 0); });
+  
+        // Cross-page anchors: when arriving with a #hash (or on hashchange),
+        // open the accordion / details containing the target, then scroll to it.
+        function scrollToHashTarget() {
+          var id = window.location.hash ? window.location.hash.slice(1) : '';
+          if (!id) return;
+          var target = document.getElementById(id);
+          if (!target) return;
+          ensureOpenForTarget(target);
+          setTimeout(function () {
+            target.scrollIntoView({ block: 'start' });
+          }, 60);
+        }
+        if (window.location.hash) {
+          scrollToHashTarget();
+          // Late-loading images can shift the layout; correct once more.
+          window.addEventListener('load', function () {
+            setTimeout(scrollToHashTarget, 150);
+          });
+        }
+        window.addEventListener('hashchange', scrollToHashTarget);
+      })();
+
+        // Health sub-navigation: open the target section, then scroll
+        document.querySelectorAll('.subnav a[href^="#"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            var target = document.getElementById(a.getAttribute('href').slice(1));
+            if (!target) return;
+            e.preventDefault();
+            ensureOpenForTarget(target);
+            setTimeout(function () {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 40);
+          });
+        });
+
+
+        // Tap main photo to enlarge
+        document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-lightbox');
+            var main = document.getElementById('photo-' + key);
+            var cap = document.getElementById('caption-' + key);
+            if (main) openLightbox(main.src, main.alt, cap ? cap.textContent : '');
+          });
+        });
+
+        // Back to top: floating button appears after scrolling, both buttons
+        // scroll smoothly to the very top without changing the active tab.
+        var backToTopFloat = document.getElementById('back-to-top-float');
+        var BACK_TO_TOP_THRESHOLD = 600;
+        function updateBackToTopVisibility() {
+          if (!backToTopFloat) return;
+          var show = window.scrollY > BACK_TO_TOP_THRESHOLD;
+          backToTopFloat.classList.toggle('visible', show);
+          backToTopFloat.setAttribute('aria-hidden', show ? 'false' : 'true');
+          backToTopFloat.tabIndex = show ? 0 : -1;
+        }
+        var backToTopTicking = false;
+        window.addEventListener('scroll', function () {
+          if (backToTopTicking) return;
+          backToTopTicking = true;
+          requestAnimationFrame(function () {
+            updateBackToTopVisibility();
+            backToTopTicking = false;
+          });
+        }, { passive: true });
+        updateBackToTopVisibility();
+        document.querySelectorAll('[data-back-to-top]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+          });
+        });
+
+        // Cross-page anchors: when arriving with a #hash (or on hashchange),
+        // open the accordion / details containing the target, then scroll to it.
+        function scrollToHashTarget() {
+          var id = window.location.hash ? window.location.hash.slice(1) : '';
+          if (!id) return;
+          var target = document.getElementById(id);
+          if (!target) return;
+          ensureOpenForTarget(target);
+          setTimeout(function () {
+            target.scrollIntoView({ block: 'start' });
+          }, 60);
+        }
+        if (window.location.hash) {
+          scrollToHashTarget();
+          // Late-loading images can shift the layout; correct once more.
+          window.addEventListener('load', function () {
+            setTimeout(scrollToHashTarget, 150);
+          });
+        }
+        window.addEventListener('hashchange', scrollToHashTarget);
+      })();
