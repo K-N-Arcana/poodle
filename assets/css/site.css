@@ -725,7 +725,7 @@
       .breed-card .en { font-size: 0.78rem; color: var(--ink-soft); letter-spacing: 0.04em; }
       .breed-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
       .breed-photo { margin: 10px 0 2px; }
-      .breed-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+      .breed-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
       .breed-photo.full img { aspect-ratio: auto; }
       .breed-photo figcaption { font-size: 0.72rem; color: var(--ink-soft); margin-top: 4px; line-height: 1.5; }
       .size-chip {
@@ -842,7 +842,7 @@
         overflow: hidden; background: none; cursor: pointer; min-height: 44px;
       }
       .thumbs button.active { border-color: var(--accent); }
-      .thumbs img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+      .thumbs img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 30%; }
       .thumb-caption { font-size: 0.78rem; color: var(--ink-soft); margin-top: 8px; min-height: 1.4em; }
 
       /* ---------- FAQ ---------- */
@@ -1027,14 +1027,14 @@
       .faq-visual p { margin: 0; font-size: 0.93rem; }
       @media (max-width: 480px) { .faq-visual img { width: 92px; height: 92px; } }
       .photo-break { margin: 0 0 18px; }
-      .photo-break img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 14px; box-shadow: var(--shadow); }
+      .photo-break img { width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 14px; box-shadow: var(--shadow); }
       .photo-break figcaption { font-size: 0.8rem; color: var(--ink-soft); margin-top: 6px; text-align: center; }
       .photo-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 18px; }
       .photo-duo figure { margin: 0; }
-      .photo-duo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; box-shadow: var(--shadow); }
+      .photo-duo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; box-shadow: var(--shadow); }
       .photo-duo figcaption { font-size: 0.8rem; color: var(--ink-soft); margin-top: 6px; text-align: center; }
       .card-photo { margin: 12px 0 4px; }
-      .card-photo img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 12px; }
+      .card-photo img { width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 12px; }
       .card-photo figcaption { font-size: 0.78rem; color: var(--ink-soft); margin-top: 5px; }
       .age-head { display: flex; align-items: center; gap: 10px; }
       .age-head h3 { margin: 0; }
