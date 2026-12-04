@@ -832,6 +832,10 @@
         background: var(--accent-soft); color: var(--accent-strong);
       }
       .dog .sex.girl { background: var(--pink-soft); color: var(--pink); }
+      .dog .tagline {
+        font-weight: 700; color: var(--accent-strong);
+        margin: 6px 0 0; font-size: 1rem;
+      }
       .dog p { font-size: 0.95rem; margin: 8px 0 14px; }
       .thumbs {
         display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
