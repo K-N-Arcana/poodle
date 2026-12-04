@@ -75,6 +75,7 @@
         max-width: 680px;
       }
       .hero-photo img { width: 100%; height: auto; }
+      .hero-photo--portrait { max-width: 460px; }
       .hero figcaption {
         color: var(--ink-soft);
         font-size: 0.82rem;
