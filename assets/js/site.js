@@ -256,6 +256,23 @@
           });
         });
 
+        // Postcards: tap to enlarge (uses the shared lightbox)
+        document.querySelectorAll('.postcard img').forEach(function (img) {
+          var fig = img.closest ? img.closest('figure') : null;
+          var titleEl = fig ? fig.querySelector('.pc-title') : null;
+          var noteEl = fig ? fig.querySelector('.pc-note') : null;
+          var caption = (titleEl ? titleEl.textContent : '') +
+            (noteEl ? ' ― ' + noteEl.textContent : '');
+          img.tabIndex = 0;
+          img.setAttribute('role', 'button');
+          img.setAttribute('aria-label', (titleEl ? titleEl.textContent : 'ポストカード') + 'を大きく表示');
+          function openPostcard() { openLightbox(img.src, img.alt, caption); }
+          img.addEventListener('click', openPostcard);
+          img.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPostcard(); }
+          });
+        });
+
         // Back to top: floating button appears after scrolling, both buttons
         // scroll smoothly to the very top without changing the active tab.
         var backToTopFloat = document.getElementById('back-to-top-float');
