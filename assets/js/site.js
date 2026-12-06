@@ -60,6 +60,17 @@
             });
           });
         });
+        // Header nav: if it overflows sideways (mobile), bring the current page into view
+        var headerNav = document.querySelector('.site-header nav');
+        if (headerNav && headerNav.scrollWidth > headerNav.clientWidth) {
+          var currentLink = headerNav.querySelector('a[aria-current="page"]');
+          if (currentLink) {
+            var navRect = headerNav.getBoundingClientRect();
+            var linkRect = currentLink.getBoundingClientRect();
+            headerNav.scrollLeft += linkRect.left - navRect.left - 12;
+          }
+        }
+
         // ----- Accordions for long tabs (care / life / health) -----
         // Content stays in the DOM; only display is toggled.
         var accordionCounter = 0;
@@ -158,7 +169,7 @@
             healthSec.querySelectorAll(':scope > .gene-mech, :scope > .card')
           ).filter(function (it) { return it.id && it.id.indexOf('health-') === 0; });
           items.forEach(function (item, idx) {
-            var h3 = item.querySelector(':scope > h3');
+            var h3 = item.querySelector(':scope > h3, :scope > h2');
             if (!h3) return;
             var panel = document.createElement('div');
             panel.className = 'accordion-panel';
