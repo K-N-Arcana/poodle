@@ -1,18 +1,18 @@
 :root {
         --bg: #faf6ef;
         --surface: #ffffff;
-        --surface-soft: #f3ecdf;
+        --surface-soft: #f0e8d8;
         --ink: #33302a;
         --ink-soft: #5d574c;
-        --line: #e2d9c8;
+        --line: #ded2ba;
         --accent: #7a5c2e;
         --accent-strong: #5f4520;
-        --accent-soft: #efe3cb;
-        --pink: #c96f7f;
-        --pink-soft: #f9e8ea;
-        --pink-strong: #9c4453;
-        --shadow: 0 2px 10px rgba(80, 64, 32, 0.10);
-        --radius: 14px;
+        --accent-soft: #ece0c8;
+        --pink: #b26e79;
+        --pink-soft: #f6e9e4;
+        --pink-strong: #8e4a42;
+        --shadow: 0 1px 8px rgba(80, 64, 32, 0.08);
+        --radius: 12px;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -25,9 +25,9 @@
           --accent: #d9b877;
           --accent-strong: #ecd29b;
           --accent-soft: #3d3423;
-          --pink: #e59aa7;
-          --pink-soft: #453035;
-          --pink-strong: #f2b8c1;
+          --pink: #dd94a0;
+          --pink-soft: #43302f;
+          --pink-strong: #edaeba;
           --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
         }
       }
@@ -68,7 +68,7 @@
         font-size: 0.98rem;
       }
       .hero-photo {
-        border-radius: 20px;
+        border-radius: 16px;
         overflow: hidden;
         box-shadow: var(--shadow);
         margin: 0 auto;
@@ -357,6 +357,7 @@
         font-weight: 900;
         font-size: 1.45rem;
         line-height: 1.4;
+        letter-spacing: 0.03em;
         margin: 0 0 6px;
         padding-left: 14px;
         border-left: 6px solid var(--accent);
@@ -1123,7 +1124,13 @@
       }
       .page-card-title::after { content: " ›"; color: var(--accent); }
       .page-card-text { display: block; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.6; }
-      .postcards { margin-top: 36px; }
+      .postcards {
+        margin-top: 36px;
+        background: var(--surface-soft);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 24px 18px 18px;
+      }
       .postcards-title {
         font-family: "Zen Maru Gothic", sans-serif;
         font-weight: 900;
