@@ -326,9 +326,11 @@
         .trouble { padding: 16px 16px 6px; }
         .trouble-chip { font-size: 0.9rem; padding: 8px 14px; }
       }
-      #health-gene, #health-breeds, #health-filaria, #health-vet, #health-hospital,
-      #care-general, #care-cuts, #life-welcome, #life-step4, #life-step5, #life-age, #faq-general {
-        scroll-margin-top: 16px;
+      #about, #care, #care-general, #care-cuts, #dogs,
+      #faq, #faq-alone, #faq-apartment, #faq-general, #faq-kids, #faq-vaccine,
+      #health, #health-gene, #health-breeds, #health-filaria, #health-flea-tick, #health-vet, #health-hospital, #health-poison,
+      #life, #life-welcome, #life-step4, #life-step5, #life-age {
+        scroll-margin-top: 76px;
       }
 
       /* ---------- Sub navigation (in-tab index) ---------- */
@@ -1172,6 +1174,11 @@
         -webkit-tap-highlight-color: transparent;
       }
       .site-header nav a:hover { color: var(--accent-strong); background: var(--surface-soft); }
+      .site-header nav a[aria-current="page"] {
+        background: var(--accent-soft);
+        color: var(--accent-strong);
+        font-weight: 700;
+      }
       .site-header nav a:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 2px;
