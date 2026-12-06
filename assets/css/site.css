@@ -1226,7 +1226,16 @@
         color: var(--ink);
       }
       .page-card:hover { border-color: var(--accent); }
-      .page-card img { width: 100%; height: auto; }
+      @media (hover: hover) {
+        .page-card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+        .page-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(80, 64, 32, 0.12); }
+      }
+      .page-card img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+      @media (max-width: 560px) {
+        .page-card { display: grid; grid-template-columns: 112px 1fr; }
+        .page-card img { height: 100%; aspect-ratio: auto; }
+        .page-card-body { align-self: center; }
+      }
       .page-card-body { display: block; padding: 12px 16px 14px; }
       .page-card-title {
         display: block;
@@ -1256,13 +1265,32 @@
       }
       .postcards-sub { text-align: center; color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 16px; }
       .postcard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-      .postcard { margin: 0; }
+      @media (min-width: 840px) { .postcard-grid { grid-template-columns: repeat(4, 1fr); } }
+      .postcard {
+        margin: 0;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 10px 10px 12px;
+      }
       .postcard img {
         display: block; width: 100%; height: auto;
-        border-radius: 12px; border: 1px solid var(--line);
-        box-shadow: var(--shadow);
+        border-radius: 8px; border: 1px solid var(--line);
       }
       .postcard figcaption { font-size: 0.82rem; color: var(--ink-soft); text-align: center; margin-top: 8px; line-height: 1.6; }
+      .postcard .pc-title { display: block; font-weight: 700; color: var(--ink); font-size: 0.86rem; }
+      .postcard .pc-note { display: block; font-size: 0.78rem; margin-top: 2px; }
+      .sec-eyebrow {
+        font-family: "Zen Maru Gothic", sans-serif;
+        font-weight: 700;
+        font-size: 0.72rem;
+        letter-spacing: 0.28em;
+        color: var(--accent);
+        text-align: center;
+        margin: 0 0 4px;
+      }
+      .sec-eyebrow--left { text-align: left; }
       .postcards-note { font-size: 0.8rem; color: var(--ink-soft); text-align: center; margin-top: 14px; }
       .footer-nav {
         display: flex;
