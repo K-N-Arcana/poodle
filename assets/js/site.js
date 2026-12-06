@@ -181,7 +181,7 @@
           if (!target) return;
           ensureOpenForTarget(target);
           setTimeout(function () {
-            target.scrollIntoView({ block: 'start' });
+            target.scrollIntoView({ block: 'start', behavior: 'instant' });
           }, 60);
         }
         if (window.location.hash) {
@@ -208,7 +208,7 @@
           if (!target) return;
           ensureOpenForTarget(target);
           setTimeout(function () {
-            target.scrollIntoView({ block: 'start' });
+            target.scrollIntoView({ block: 'start', behavior: 'instant' });
           }, 60);
         }
         if (window.location.hash) {
@@ -282,7 +282,7 @@
           if (!target) return;
           ensureOpenForTarget(target);
           setTimeout(function () {
-            target.scrollIntoView({ block: 'start' });
+            target.scrollIntoView({ block: 'start', behavior: 'instant' });
           }, 60);
         }
         if (window.location.hash) {
