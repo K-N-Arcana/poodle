@@ -1302,6 +1302,7 @@
       .postcard img {
         display: block; width: 100%; height: auto;
         border-radius: 8px; border: 1px solid var(--line);
+        cursor: zoom-in;
       }
       .postcard figcaption { font-size: 0.82rem; color: var(--ink-soft); text-align: center; margin-top: 8px; line-height: 1.6; }
       .postcard .pc-title { display: block; font-weight: 700; color: var(--ink); font-size: 0.86rem; }
