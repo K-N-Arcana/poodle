@@ -329,7 +329,9 @@
       #about, #care, #care-general, #care-cuts, #dogs,
       #faq, #faq-alone, #faq-apartment, #faq-general, #faq-kids, #faq-vaccine,
       #health, #health-gene, #health-breeds, #health-filaria, #health-flea-tick, #health-vet, #health-hospital, #health-poison,
-      #life, #life-welcome, #life-step4, #life-step5, #life-age {
+      #life, #life-welcome, #life-step4, #life-step5, #life-age,
+      #symptom-vomit, #symptom-cough, #symptom-walk, #symptom-eye-ear, #symptom-weight,
+      #care-coat, #care-shampoo, #care-nails {
         scroll-margin-top: 76px;
       }
 
