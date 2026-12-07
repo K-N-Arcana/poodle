@@ -331,7 +331,7 @@
       #health, #health-gene, #health-breeds, #health-filaria, #health-flea-tick, #health-vet, #health-hospital, #health-poison,
       #life, #life-welcome, #life-step4, #life-step5, #life-age,
       #symptom-vomit, #symptom-cough, #symptom-walk, #symptom-eye-ear, #symptom-weight,
-      #care-coat, #care-shampoo, #care-nails {
+      #care-coat, #care-shampoo, #care-nails, #breed-poodle, #life-general {
         scroll-margin-top: 76px;
       }
 
