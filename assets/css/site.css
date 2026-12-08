@@ -331,7 +331,7 @@
       #health, #health-gene, #health-breeds, #health-filaria, #health-flea-tick, #health-vet, #health-hospital, #health-poison,
       #life, #life-welcome, #life-step4, #life-step5, #life-age,
       #symptom-vomit, #symptom-cough, #symptom-walk, #symptom-eye-ear, #symptom-weight,
-      #care-coat, #care-shampoo, #care-nails, #breed-poodle, #life-general, #life-senior, #health-rabies, #health-poison-action, #health-gene-test, #health-gene-carrier, #health-filaria-why, #faq-choose {
+      #care-coat, #care-shampoo, #care-nails, #breed-poodle, #life-general, #life-senior, #health-rabies, #health-poison-action, #health-gene-test, #health-gene-carrier, #health-filaria-why, #faq-choose, #health-winter {
         scroll-margin-top: 76px;
       }
 
@@ -1330,3 +1330,11 @@
       .footer-nav a { color: var(--accent-strong); font-size: 0.9rem; text-decoration: none; }
       .footer-nav a:hover { text-decoration: underline; }
 
+
+/* Breed jump list */
+.breed-jump { margin: 18px 0 6px; }
+.breed-jump-title { font-weight: 700; margin: 0 0 8px; }
+.breed-jump-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+.breed-jump-row > span { flex: 0 0 auto; font-size: 0.85em; font-weight: 700; padding-top: 10px; color: var(--muted, #777); }
+.breed-card[id] { scroll-margin-top: 76px; }
+#breed-jump { scroll-margin-top: 76px; }
