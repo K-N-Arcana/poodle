@@ -60,6 +60,21 @@
             });
           });
         });
+        // Breed jump links: clear the size filter so the target card is visible
+        function showBreedFromHash() {
+          var id = location.hash.slice(1);
+          if (!id || id.indexOf('breed-') !== 0) return;
+          var card = document.getElementById(id);
+          if (!card || !card.classList.contains('breed-card')) return;
+          filterBtns.forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+          });
+          breedCards.forEach(function (c) { c.hidden = false; });
+          breedGroups.forEach(function (g) { g.style.display = ''; });
+          card.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
+        window.addEventListener('hashchange', showBreedFromHash);
+        showBreedFromHash();
         // Header nav: if it overflows sideways (mobile), bring the current page into view
         var headerNav = document.querySelector('.site-header nav');
         if (headerNav && headerNav.scrollWidth > headerNav.clientWidth) {
