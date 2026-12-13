@@ -358,14 +358,39 @@
             years = y + m / 12;
             if (years <= 0) { result.textContent = '生年月日か年齢を入れてください。'; return; }
           }
-          var perYear = size === 'small' ? 4 : size === 'medium' ? 5 : 6;
           var human;
-          if (years <= 1) human = 15 * years;
+          if (size === 'large') {
+            human = years <= 1 ? 12 * years : 12 + 7 * (years - 1);
+          } else if (years <= 1) human = 15 * years;
           else if (years <= 2) human = 15 + 9 * (years - 1);
-          else human = 24 + perYear * (years - 2);
+          else human = 24 + 4 * (years - 2);
           var seniorFrom = size === 'small' ? 10 : size === 'medium' ? 8 : 7;
           var stage = years < 1 ? '子犬期' : years >= seniorFrom ? 'シニア期' : '成犬期';
           var ageText = years < 1 ? '生後' + Math.round(years * 12) + 'か月' : Math.floor(years) + '歳' + (Math.round((years % 1) * 12) ? Math.round((years % 1) * 12) + 'か月' : '');
           result.textContent = ageText + 'は、人間に換算すると約' + Math.round(human) + '歳。ライフステージは「' + stage + '」です。';
         });
+      })();
+
+      // Monthly care (index page)
+      (function () {
+        var body = document.getElementById('monthly-care-body');
+        if (!body) return;
+        var notes = [
+          '寒さが厳しい時期です。室内の暖かさと乾燥に気を配り、散歩は足先の冷えにも注意しましょう。',
+          'まだ寒い日が続きます。換毛が始まる犬もいるので、ブラッシングをこまめに。',
+          '暖かくなり、ノミ・マダニの活動が始まります。予防の開始時期をかかりつけと相談しましょう。狂犬病予防注射の案内が届く時期でもあります。',
+          '狂犬病予防注射と登録の時期です。フィラリア予防の開始も、地域の蚊の発生に合わせて準備しましょう。',
+          'フィラリア予防が始まる時期です。気温が上がるので、散歩は涼しい時間帯に。',
+          '梅雨の時期です。湿気で皮膚や耳のトラブルが増えやすいので、シャンプー後の乾燥をしっかりと。',
+          '暑さ対策が大切な時期です。散歩は早朝や夕方にし、水分補給と熱中症に注意しましょう。',
+          '真夏です。アスファルトの熱さで肉球をやけどしないよう、散歩の時間帯と路面の温度を確認しましょう。',
+          '暑さが残る時期です。台風への備えも含め、防災用品の点検をしておくと安心です。',
+          '涼しくなり、散歩しやすい時期です。食欲が増える犬もいるので、体重の変化を見ながら食事量を調整しましょう。',
+          '寒さが始まります。フィラリア予防は、蚊がいなくなってから1か月後まで続けるのが目安とされます。',
+          '冬のケアの時期です。室内の乾燥と、湯たんぽやこたつでの低温やけどに注意しましょう。'
+        ];
+        var month = new Date().getMonth();
+        var title = document.getElementById('monthly-care-title');
+        if (title) title.textContent = '今月のケア（' + (month + 1) + '月）';
+        body.textContent = notes[month];
       })();
