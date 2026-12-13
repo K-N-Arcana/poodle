@@ -451,3 +451,18 @@
           out.innerHTML = html;
         });
       })();
+
+      // Cost simulator (life page)
+      (function () {
+        var btn = document.getElementById('cost-calc');
+        if (!btn) return;
+        function num(id) { return parseFloat(document.getElementById(id).value) || 0; }
+        btn.addEventListener('click', function () {
+          var monthly = num('cost-food') + num('cost-trim-price') * num('cost-trim-freq') + num('cost-medical') / 12 + num('cost-other');
+          var years = num('cost-years') || 13;
+          var lifetime = monthly * 12 * years;
+          function yen(n) { return Math.round(n).toLocaleString('ja-JP') + '円'; }
+          document.getElementById('cost-result').textContent =
+            '月額の目安は約' + yen(monthly) + '、' + years + '年間の合計は約' + yen(lifetime) + 'です。';
+        });
+      })();
