@@ -337,3 +337,35 @@
         }
         window.addEventListener('hashchange', scrollToHashTarget);
       })();
+
+      // Age converter (index page)
+      (function () {
+        var btn = document.getElementById('age-calc');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var result = document.getElementById('age-result');
+          var size = document.getElementById('age-size').value;
+          var birth = document.getElementById('age-birth').value;
+          var years;
+          if (birth) {
+            var b = new Date(birth + 'T00:00:00');
+            var now = new Date();
+            years = (now - b) / (365.25 * 24 * 3600 * 1000);
+            if (isNaN(years) || years < 0) { result.textContent = '生年月日を確認してください。'; return; }
+          } else {
+            var y = parseFloat(document.getElementById('age-years').value) || 0;
+            var m = parseFloat(document.getElementById('age-months').value) || 0;
+            years = y + m / 12;
+            if (years <= 0) { result.textContent = '生年月日か年齢を入れてください。'; return; }
+          }
+          var perYear = size === 'small' ? 4 : size === 'medium' ? 5 : 6;
+          var human;
+          if (years <= 1) human = 15 * years;
+          else if (years <= 2) human = 15 + 9 * (years - 1);
+          else human = 24 + perYear * (years - 2);
+          var seniorFrom = size === 'small' ? 10 : size === 'medium' ? 8 : 7;
+          var stage = years < 1 ? '子犬期' : years >= seniorFrom ? 'シニア期' : '成犬期';
+          var ageText = years < 1 ? '生後' + Math.round(years * 12) + 'か月' : Math.floor(years) + '歳' + (Math.round((years % 1) * 12) ? Math.round((years % 1) * 12) + 'か月' : '');
+          result.textContent = ageText + 'は、人間に換算すると約' + Math.round(human) + '歳。ライフステージは「' + stage + '」です。';
+        });
+      })();
