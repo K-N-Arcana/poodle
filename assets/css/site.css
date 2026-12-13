@@ -1347,3 +1347,11 @@
 @media print {
   .site-header, .back-to-top-float, .back-to-top-before-footer, footer, .print-btn { display: none !important; }
 }
+
+/* Age converter */
+.age-tool { margin: 8px 0 4px; }
+.age-tool-card { background: var(--surface, #fff); border: 1px solid var(--line, #ded2ba); border-radius: var(--radius, 12px); padding: 18px; }
+.age-tool-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+.age-tool-row input[type="number"] { width: 64px; }
+.age-tool-row input, .age-tool-row select { font: inherit; padding: 8px 10px; border: 1px solid var(--line, #ded2ba); border-radius: 8px; background: inherit; color: inherit; }
+.age-tool-result { font-size: 1.1rem; font-weight: 700; min-height: 1.5em; }
