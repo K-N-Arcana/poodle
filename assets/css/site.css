@@ -331,7 +331,7 @@
       #health, #health-gene, #health-breeds, #health-filaria, #health-flea-tick, #health-vet, #health-hospital, #health-poison,
       #life, #life-welcome, #life-step4, #life-step5, #life-age,
       #symptom-vomit, #symptom-cough, #symptom-walk, #symptom-eye-ear, #symptom-weight,
-      #care-coat, #care-shampoo, #care-nails, #breed-poodle, #life-general, #life-senior, #health-rabies, #health-poison-action, #health-gene-test, #health-gene-carrier, #health-filaria-why, #faq-choose, #health-winter {
+      #care-coat, #care-shampoo, #care-nails, #breed-poodle, #life-general, #life-senior, #health-rabies, #health-poison-action, #health-gene-test, #health-gene-carrier, #health-filaria-why, #faq-choose, #health-winter, #life-disaster {
         scroll-margin-top: 76px;
       }
 
@@ -1338,3 +1338,12 @@
 .breed-jump-row > span { flex: 0 0 auto; font-size: 0.85em; font-weight: 700; padding-top: 10px; color: var(--muted, #777); }
 .breed-card[id] { scroll-margin-top: 76px; }
 #breed-jump { scroll-margin-top: 76px; }
+
+/* Disaster checklist */
+.disaster-check { list-style: none; padding-left: 2px; }
+.disaster-check li { margin: 8px 0; }
+.disaster-check input[type="checkbox"] { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+.print-btn { font: inherit; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line, #ded2ba); background: var(--surface-soft, #f0e8d8); cursor: pointer; }
+@media print {
+  .site-header, .back-to-top-float, .back-to-top-before-footer, footer, .print-btn { display: none !important; }
+}
