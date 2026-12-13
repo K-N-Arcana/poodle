@@ -133,6 +133,31 @@
         </div>
       </div>
 
+      <!-- ===== Age converter ===== -->
+      <section class="age-tool" aria-label="年齢換算ツール">
+        <p class="sec-eyebrow">AGE CHECK</p>
+        <h2 class="page-guide-title">犬の年齢、人間に換算すると？</h2>
+        <div class="age-tool-card">
+          <div class="age-tool-row">
+            <label>生年月日 <input type="date" id="age-birth" /></label>
+            <span class="age-tool-or">または</span>
+            <label>年齢 <input type="number" id="age-years" min="0" max="30" inputmode="numeric" /> 歳 <input type="number" id="age-months" min="0" max="11" inputmode="numeric" /> か月</label>
+          </div>
+          <div class="age-tool-row">
+            <label>体の大きさ
+              <select id="age-size">
+                <option value="small">小型犬（10kg未満）</option>
+                <option value="medium" selected>中型犬（10〜25kg）</option>
+                <option value="large">大型犬（25kg以上）</option>
+              </select>
+            </label>
+            <button type="button" class="print-btn" id="age-calc">換算する</button>
+          </div>
+          <p class="age-tool-result" id="age-result" aria-live="polite"></p>
+          <p class="small">換算は目安です（1歳＝15歳、2歳＝24歳、その後は体の大きさにより1年で4〜6歳ずつ）。時期ごとの暮らしのポイントは<a href="life.html#life-age">「年齢で変わる暮らし」</a>にまとめています。</p>
+        </div>
+      </section>
+
       <!-- ===== Page guide ===== -->
       <section class="page-guide" aria-label="各ページのご案内">
         <p class="sec-eyebrow">CONTENTS</p>
