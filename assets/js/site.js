@@ -394,3 +394,60 @@
         if (title) title.textContent = '今月のケア（' + (month + 1) + '月）';
         body.textContent = notes[month];
       })();
+
+      // Breed compare (breeds page) — reads the cards on this page
+      (function () {
+        var selA = document.getElementById('compare-a');
+        var selB = document.getElementById('compare-b');
+        if (!selA || !selB) return;
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.breed-card'));
+        function cardName(card) { var h = card.querySelector('h4'); return h ? h.textContent.trim() : card.id; }
+        cards.forEach(function (card) {
+          [selA, selB].forEach(function (sel) {
+            var opt = document.createElement('option');
+            opt.value = card.id; opt.textContent = cardName(card);
+            sel.appendChild(opt);
+          });
+        });
+        var poodle = document.getElementById('breed-poodle');
+        if (poodle) selA.value = 'breed-poodle';
+        if (cards.length > 1) selB.value = cards[0].id === selA.value ? cards[1].id : cards[0].id;
+        function field(card, label) {
+          var dts = card.querySelectorAll('.breed-rows dt');
+          for (var i = 0; i < dts.length; i++) {
+            if (dts[i].textContent.trim() === label) {
+              var dd = dts[i].nextElementSibling;
+              return dd ? dd.textContent.trim() : '';
+            }
+          }
+          return '';
+        }
+        function stats(card) {
+          var el = card.querySelector('.breed-stats');
+          return el ? el.textContent.trim().replace(/\s+/g, ' ') : '';
+        }
+        function sizeLabel(card) {
+          var el = card.querySelector('.size-chip');
+          return el ? el.textContent.trim() : '';
+        }
+        document.getElementById('compare-btn').addEventListener('click', function () {
+          var a = document.getElementById(selA.value);
+          var b = document.getElementById(selB.value);
+          var out = document.getElementById('compare-result');
+          if (!a || !b) return;
+          var rows = [
+            ['大きさ', sizeLabel(a), sizeLabel(b)],
+            ['体高・体重', stats(a), stats(b)],
+            ['性格', field(a, '性格'), field(b, '性格')],
+            ['運動量', field(a, '運動量'), field(b, '運動量')],
+            ['お手入れの手間', field(a, 'お手入れの手間'), field(b, 'お手入れの手間')],
+            ['暮らしのポイント', field(a, '暮らしのポイント'), field(b, '暮らしのポイント')]
+          ];
+          var html = '<table class="compare-table"><tr><th></th><th>' + cardName(a) + '</th><th>' + cardName(b) + '</th></tr>';
+          rows.forEach(function (r) {
+            html += '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>';
+          });
+          html += '</table>';
+          out.innerHTML = html;
+        });
+      })();
