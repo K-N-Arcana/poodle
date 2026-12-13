@@ -304,6 +304,30 @@
           <p><button type="button" class="print-btn" onclick="window.print()">このページを印刷する</button></p>
           <p class="small">※この内容は一般的な情報です。お住まいの自治体の避難所の受け入れ方針は地域によって異なるため、事前に確認しておきましょう。<br />参考：環境省「人とペットの災害対策ガイドライン」</p>
         </div>
+        <h2 class="care-section-title" id="life-cost"><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3"/></svg></span>飼育費用の目安</h2>
+        <p class="section-sub">犬と暮らす費用は、体の大きさやトリミングの頻度で大きく変わります。下の数字を自分の暮らしに合わせて変えると、月額と生涯の目安が計算できます。</p>
+        <div class="card">
+          <div class="age-tool-row">
+            <label>フード代（月） <input type="number" id="cost-food" value="8000" min="0" step="500" inputmode="numeric" /> 円</label>
+            <label>トリミング1回 <input type="number" id="cost-trim-price" value="8000" min="0" step="500" inputmode="numeric" /> 円</label>
+            <label>トリミング頻度
+              <select id="cost-trim-freq">
+                <option value="0">なし（自宅で）</option>
+                <option value="0.5">2か月に1回</option>
+                <option value="1" selected>月1回</option>
+                <option value="2">月2回</option>
+              </select>
+            </label>
+          </div>
+          <div class="age-tool-row">
+            <label>医療・予防（年） <input type="number" id="cost-medical" value="60000" min="0" step="5000" inputmode="numeric" /> 円</label>
+            <label>消耗品・その他（月） <input type="number" id="cost-other" value="3000" min="0" step="500" inputmode="numeric" /> 円</label>
+            <label>寿命の目安 <input type="number" id="cost-years" value="13" min="1" max="25" inputmode="numeric" /> 年</label>
+            <button type="button" class="print-btn" id="cost-calc">計算する</button>
+          </div>
+          <p class="age-tool-result" id="cost-result" aria-live="polite"></p>
+          <p class="small">※初期費用（迎える費用、ケージや食器などの用品、最初のワクチンなど）と、病気やけがの治療費は含んでいません。金額はあくまで目安です。大型犬はフード代やトリミング代が高くなる傾向があります。</p>
+        </div>
       </section>
 <div class="back-to-top-before-footer">
         <button type="button" class="back-to-top-link" data-back-to-top>↑ ページの先頭へ</button>
