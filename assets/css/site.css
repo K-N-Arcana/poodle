@@ -1355,3 +1355,10 @@
 .age-tool-row input[type="number"] { width: 64px; }
 .age-tool-row input, .age-tool-row select { font: inherit; padding: 8px 10px; border: 1px solid var(--line, #ded2ba); border-radius: 8px; background: inherit; color: inherit; }
 .age-tool-result { font-size: 1.1rem; font-weight: 700; min-height: 1.5em; }
+
+/* Breed compare */
+.breed-compare { margin: 14px 0; }
+.breed-compare select { font: inherit; padding: 8px 10px; border: 1px solid var(--line, #ded2ba); border-radius: 8px; background: inherit; color: inherit; max-width: 42%; }
+.compare-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.compare-table th, .compare-table td { border: 1px solid var(--line, #ded2ba); padding: 8px 10px; text-align: left; vertical-align: top; }
+.compare-table th { background: var(--surface-soft, #f0e8d8); white-space: nowrap; }
