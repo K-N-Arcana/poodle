@@ -331,7 +331,7 @@
       #health, #health-gene, #health-breeds, #health-filaria, #health-flea-tick, #health-vet, #health-hospital, #health-poison,
       #life, #life-welcome, #life-step4, #life-step5, #life-age,
       #symptom-vomit, #symptom-cough, #symptom-walk, #symptom-eye-ear, #symptom-weight,
-      #care-coat, #care-shampoo, #care-nails, #breed-poodle, #life-general, #life-senior, #health-rabies, #health-poison-action, #health-gene-test, #health-gene-carrier, #health-filaria-why, #faq-choose, #health-winter, #life-disaster, #life-cost {
+      #care-coat, #care-shampoo, #care-nails, #breed-poodle, #life-general, #life-senior, #health-rabies, #health-poison-action, #health-gene-test, #health-gene-carrier, #health-filaria-why, #faq-choose, #health-winter, #life-disaster, #life-cost, #health-obesity {
         scroll-margin-top: 76px;
       }
 
@@ -1362,3 +1362,7 @@
 .compare-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
 .compare-table th, .compare-table td { border: 1px solid var(--line, #ded2ba); padding: 8px 10px; text-align: left; vertical-align: top; }
 .compare-table th { background: var(--surface-soft, #f0e8d8); white-space: nowrap; }
+
+/* Triage table */
+.table-scroll { overflow-x: auto; }
+.triage-table { min-width: 560px; }
