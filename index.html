@@ -380,8 +380,18 @@
           var hero = document.getElementById('hero-img');
           var cap = document.getElementById('hero-caption');
           if (!cards.length || !hero) return;
+          var seasons = {
+            winter: [8,10,11,13,14,15,17,18,20,21,23,24,27],
+            spring: [2,5,9,12,16],
+            summer: [2,3,9,19],
+            autumn: [7,22,25],
+            all: [1,4,6,26]
+          };
+          var month = new Date().getMonth() + 1;
+          var season = (month === 12 || month <= 2) ? 'winter' : month <= 5 ? 'spring' : month <= 8 ? 'summer' : 'autumn';
+          var pool = seasons[season].concat(seasons.all).filter(function (n) { return n <= cards.length; });
           var week = Math.floor(Date.now() / 604800000);
-          var card = cards[week % cards.length];
+          var card = cards[pool[week % pool.length] - 1];
           var img = card.querySelector('img');
           var title = card.querySelector('.pc-title');
           if (img) { hero.src = img.getAttribute('src'); hero.alt = img.alt; }
