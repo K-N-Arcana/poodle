@@ -52,9 +52,9 @@
         </div>
         <figure>
           <div class="hero-photo hero-photo--portrait">
-            <img src="assets/img/hero/life-with-dogs.jpg" alt="パリの石畳に座る白いスタンダードプードルのイラスト" width="1089" height="1444" />
+            <img id="hero-img" src="assets/img/hero/life-with-dogs.jpg" alt="パリの石畳に座る白いスタンダードプードルのイラスト" width="1089" height="1444" />
           </div>
-          <figcaption>タイトルイラスト。金の首飾りを着けた白いプードルが、パリの街角でおすましです</figcaption>
+          <figcaption id="hero-caption">タイトルイラスト。金の首飾りを着けた白いプードルが、パリの街角でおすましです</figcaption>
         </figure>
       </section>
 
@@ -357,7 +357,7 @@
           <h3>このサイトについて</h3>
           <p>このサイトは、スタンダードプードル4頭と暮らす飼い主が作っている個人サイトです。内容は、飼い主の実体験と、環境省・農林水産省・日本獣医師会などの公開情報を参考にまとめています。</p>
           <p>病気や健康に関する内容は一般的な情報で、獣医師による診断や治療の代わりにはなりません。気になる症状があるときは、動物病院に相談してください。</p>
-          <p>最終更新：2026年12月23日</p>
+          <p>最終更新：2026年12月24日</p>
         </div>
       </footer>
     </div>
@@ -374,5 +374,19 @@
 
     <script src="assets/js/site.js"></script>
     <script data-goatcounter="https://kn-arcana-poodle.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  </body>
+        <script>
+        (function () {
+          var cards = document.querySelectorAll('.postcard');
+          var hero = document.getElementById('hero-img');
+          var cap = document.getElementById('hero-caption');
+          if (!cards.length || !hero) return;
+          var week = Math.floor(Date.now() / 604800000);
+          var card = cards[week % cards.length];
+          var img = card.querySelector('img');
+          var title = card.querySelector('.pc-title');
+          if (img) { hero.src = img.getAttribute('src'); hero.alt = img.alt; }
+          if (cap && title) cap.textContent = '今週のポストカード ' + title.textContent;
+        })();
+      </script>
+</body>
 </html>
